@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+---
+
+<BaseLayout>
+  <div class="page" id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <p class="eyebrow">UI designer • creative developer</p>
+        <h1>Minimal work, strong presence, and thoughtful design.</h1>
+        <p class="lead">
+          I build Roblox games, web tools, and clean interfaces — polished
+          experiences that feel effortless from the first glance.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Currently focused on</h3>
+        <ul>
+          <li>Roblox game development</li>
+          <li>Web apps &amp; Discord bots</li>
+          <li>UI/UX design</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <p class="eyebrow">About Me</p>
+      <h2>Designing with purpose, building with care.</h2>
+      <p class="about-text">
+        Hey! I'm Dingle, a designer and developer who enjoys crafting crisp,
+        modern experiences with a strong sense of personality. I work across
+        Roblox games, interactive web tools, and UI concepts — from procedural
+        game maps to Discord bots with live dashboards.
+      </p>
+      <div class="about-links">
+        <a class="chip" href="https://github.com/MrDingleberry222">GitHub</a>
+        <a class="chip" href="mailto:mr.dingleberryhimself200@gmail.com">Email</a>
+        <a class="chip" href="#">Roblox</a>
+        <a class="chip" href="#">Discord</a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <p class="eyebrow">Projects</p>
+      <h2>Things I've built.</h2>
+      <div class="projects-grid">
+        <ProjectCard
+          index="01"
+          title="Neon Obby Rush"
+          description="A neon-themed Roblox obstacle course with 8 stages, checkpoints, collectible coins, speed pads, lava pits, and a personal best timer. The whole course builds itself procedurally at game start."
+          tags={['Lua', 'Roblox', 'Rojo']}
+        />
+        <ProjectCard
+          index="02"
+          title="Crystal Rush"
+          description="A drop-in Roblox mini-game: collect glowing crystals, chain combos for bonus points, and spend crystals at a shop on permanent speed upgrades. Progress saves via DataStore."
+          tags={['Lua', 'Roblox', 'DataStore']}
+        />
+        <ProjectCard
+          index="03"
+          title="Discord Shop Bot"
+          description="An economy and shop Discord bot with an interactive web dashboard built on Express and EJS, backed by MongoDB. Handles balances, purchases, and server data from one place."
+          tags={['Node.js', 'discord.js', 'Express', 'MongoDB']}
+        />
+        <ProjectCard
+          index="04"
+          title="GameSpec"
+          description="A TypeScript monorepo workspace: an Express 5 API with PostgreSQL and Drizzle ORM, Zod validation, and typed API clients generated from an OpenAPI spec."
+          tags={['TypeScript', 'Express', 'Drizzle', 'PostgreSQL']}
+        />
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <p class="eyebrow">Services</p>
+      <h2>UI frames, done right.</h2>
+      <div class="price-box">
+        <span class="label">Starting from</span>
+        <h3>$45 USD / frame</h3>
+        <p>
+          Fast delivery, included revisions, and a clean final result tailored
+          to your style.
+        </p>
+      </div>
+      <div class="services-grid">
+        <ServiceCard
+          title="Cartoony Concept"
+          description="Bold, playful visuals with a strong silhouette."
+        />
+        <ServiceCard
+          title="Minimal UI"
+          description="Clean layout and purpose-driven interface design."
+        />
+        <ServiceCard
+          title="Anime-inspired"
+          description="Stylized composition with a refined, energetic mood."
+        />
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something.</h2>
+      <p class="contact-text">
+        Open to commissions, collabs, and new projects.
+      </p>
+      <a class="btn btn-primary" href="mailto:mr.dingleberryhimself200@gmail.com">
+        Send me an email
+      </a>
+    </section>
+  </div>
+</BaseLayout>
