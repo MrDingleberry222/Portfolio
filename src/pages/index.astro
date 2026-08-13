@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 ---
 
@@ -16,7 +15,7 @@ import ServiceCard from '../components/ServiceCard.astro';
           experiences that feel effortless from the first glance.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#services" class="btn btn-primary">View Services</a>
           <a href="#contact" class="btn btn-outline">Let's Talk</a>
         </div>
       </div>
@@ -42,41 +41,7 @@ import ServiceCard from '../components/ServiceCard.astro';
       </p>
       <div class="about-links">
         <a class="chip" href="https://github.com/MrDingleberry222">GitHub</a>
-        <a class="chip" href="mailto:mr.dingleberryhimself200@gmail.com">Email</a>
-        <a class="chip" href="#">Roblox</a>
-        <a class="chip" href="#">Discord</a>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <p class="eyebrow">Projects</p>
-      <h2>Things I've built.</h2>
-      <div class="projects-grid">
-        <ProjectCard
-          index="01"
-          title="Neon Obby Rush"
-          description="A neon-themed Roblox obstacle course with 8 stages, checkpoints, collectible coins, speed pads, lava pits, and a personal best timer. The whole course builds itself procedurally at game start."
-          tags={['Lua', 'Roblox', 'Rojo']}
-        />
-        <ProjectCard
-          index="02"
-          title="Crystal Rush"
-          description="A drop-in Roblox mini-game: collect glowing crystals, chain combos for bonus points, and spend crystals at a shop on permanent speed upgrades. Progress saves via DataStore."
-          tags={['Lua', 'Roblox', 'DataStore']}
-        />
-        <ProjectCard
-          index="03"
-          title="Discord Shop Bot"
-          description="An economy and shop Discord bot with an interactive web dashboard built on Express and EJS, backed by MongoDB. Handles balances, purchases, and server data from one place."
-          tags={['Node.js', 'discord.js', 'Express', 'MongoDB']}
-        />
-        <ProjectCard
-          index="04"
-          title="GameSpec"
-          description="A TypeScript monorepo workspace: an Express 5 API with PostgreSQL and Drizzle ORM, Zod validation, and typed API clients generated from an OpenAPI spec."
-          tags={['TypeScript', 'Express', 'Drizzle', 'PostgreSQL']}
-        />
+        <a class="chip" href="https://discord.com/users/1262601236327301142">Discord</a>
       </div>
     </section>
 
@@ -115,8 +80,8 @@ import ServiceCard from '../components/ServiceCard.astro';
       <p class="contact-text">
         Open to commissions, collabs, and new projects.
       </p>
-      <a class="btn btn-primary" href="mailto:mr.dingleberryhimself200@gmail.com">
-        Send me an email
+      <a class="btn btn-primary" href="https://discord.com/users/1262601236327301142">
+        Message me on Discord
       </a>
     </section>
   </div>
