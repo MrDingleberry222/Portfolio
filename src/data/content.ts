@@ -22,18 +22,6 @@ export const creations: Creation[] = [
     image: '',
     tags: ['UI', 'Cartoon'],
   },
-  {
-    title: 'Minimal UI',
-    description: 'Clean layout and purpose-driven interface design.',
-    image: '',
-    tags: ['UI', 'Minimal'],
-  },
-  {
-    title: 'Anime-inspired',
-    description: 'Stylized composition with a refined, energetic mood.',
-    image: '',
-    tags: ['UI', 'Anime'],
-  },
 ];
 
 // ─────────────────────────────────────────────────────────────
@@ -84,6 +72,7 @@ export interface Payment {
 }
 
 export const payments: Payment[] = [
+  { name: 'Robux', detail: 'Gamepass / Roblox username here' },
   { name: 'PayPal', detail: 'paypal.me/yourname', link: 'https://paypal.me/yourname' },
   { name: 'Wise', detail: 'your email here' },
   { name: 'Crypto (USDT)', detail: 'your wallet address here' },
