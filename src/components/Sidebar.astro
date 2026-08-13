@@ -1,0 +1,20 @@
+---
+import { socials } from '../data/content';
+---
+
+<aside class="sidebar">
+  <a href="#home" class="brand">DINGLE</a>
+  <nav class="sidebar-nav">
+    <a href="#home">Home</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#proof">Review Proof</a>
+    <a href="#payments">Payments</a>
+    <a href="#about">About Me</a>
+    <a href={socials.twitter} target="_blank" rel="noopener">Twitter</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a class="btn btn-primary" href={socials.discord} target="_blank" rel="noopener">
+      Message on Discord
+    </a>
+  </div>
+</aside>

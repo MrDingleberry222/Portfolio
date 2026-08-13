@@ -1,0 +1,20 @@
+---
+import type { Proof } from '../data/content';
+
+interface Props {
+  proof: Proof;
+}
+
+const { proof } = Astro.props;
+---
+
+<article class="proof-card">
+  {
+    proof.image ? (
+      <img class="card-img" src={proof.image} alt={proof.title} loading="lazy" />
+    ) : (
+      <div class="card-img card-img--empty">{proof.title}</div>
+    )
+  }
+  <h3>{proof.title}</h3>
+</article>

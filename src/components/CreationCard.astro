@@ -1,0 +1,30 @@
+---
+import type { Creation } from '../data/content';
+
+interface Props {
+  creation: Creation;
+}
+
+const { creation } = Astro.props;
+---
+
+<article class="creation-card">
+  {
+    creation.image ? (
+      <img class="card-img" src={creation.image} alt={creation.title} loading="lazy" />
+    ) : (
+      <div class="card-img card-img--empty">{creation.title}</div>
+    )
+  }
+  <div class="card-body">
+    <h3>{creation.title}</h3>
+    <p>{creation.description}</p>
+    <ul class="tags">
+      {
+        creation.tags.map((tag) => (
+          <li>{tag}</li>
+        ))
+      }
+    </ul>
+  </div>
+</article>

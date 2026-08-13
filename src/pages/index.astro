@@ -1,88 +1,109 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import CreationCard from '../components/CreationCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import ProofCard from '../components/ProofCard.astro';
+import { creations, reviews, proofs, payments, socials } from '../data/content';
 ---
 
 <BaseLayout>
-  <div class="page" id="home">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <p class="eyebrow">UI designer • creative developer</p>
-        <h1>Minimal work, strong presence, and thoughtful design.</h1>
-        <p class="lead">
-          I build Roblox games, web tools, and clean interfaces — polished
-          experiences that feel effortless from the first glance.
-        </p>
-        <div class="hero-actions">
-          <a href="#services" class="btn btn-primary">View Services</a>
-          <a href="#contact" class="btn btn-outline">Let's Talk</a>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <h3>Currently focused on</h3>
-        <ul>
-          <li>Roblox game development</li>
-          <li>Web apps &amp; Discord bots</li>
-          <li>UI/UX design</li>
-        </ul>
-      </aside>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <p class="eyebrow">About Me</p>
-      <h2>Designing with purpose, building with care.</h2>
-      <p class="about-text">
-        Hey! I'm Dingle, a designer and developer who enjoys crafting crisp,
-        modern experiences with a strong sense of personality. I work across
-        Roblox games, interactive web tools, and UI concepts — from procedural
-        game maps to Discord bots with live dashboards.
-      </p>
-      <div class="about-links">
-        <a class="chip" href="https://github.com/MrDingleberry222">GitHub</a>
-        <a class="chip" href="https://discord.com/users/1262601236327301142">Discord</a>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="section">
-      <p class="eyebrow">Services</p>
-      <h2>UI frames, done right.</h2>
-      <div class="price-box">
-        <span class="label">Starting from</span>
-        <h3>$45 USD / frame</h3>
-        <p>
-          Fast delivery, included revisions, and a clean final result tailored
-          to your style.
-        </p>
-      </div>
-      <div class="services-grid">
-        <ServiceCard
-          title="Cartoony Concept"
-          description="Bold, playful visuals with a strong silhouette."
-        />
-        <ServiceCard
-          title="Minimal UI"
-          description="Clean layout and purpose-driven interface design."
-        />
-        <ServiceCard
-          title="Anime-inspired"
-          description="Stylized composition with a refined, energetic mood."
-        />
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section contact">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's build something.</h2>
-      <p class="contact-text">
-        Open to commissions, collabs, and new projects.
-      </p>
-      <a class="btn btn-primary" href="https://discord.com/users/1262601236327301142">
-        Message me on Discord
+  <!-- Home + Creations -->
+  <section id="home" class="section">
+    <p class="eyebrow">UI designer • creative developer</p>
+    <h1>Focused on UI design.</h1>
+    <p class="lead">
+      Minimal work, strong presence, and thoughtful design — clean UI frames
+      and polished interfaces that feel effortless from the first glance.
+    </p>
+    <div class="hero-actions">
+      <a href="#creations" class="btn btn-primary">See Creations</a>
+      <a href={socials.discord} target="_blank" rel="noopener" class="btn btn-outline">
+        Let's Talk
       </a>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section id="creations" class="section">
+    <p class="eyebrow">Creations</p>
+    <h2>My UI work.</h2>
+    <div class="card-grid">
+      {
+        creations.map((creation) => (
+          <CreationCard creation={creation} />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="section">
+    <p class="eyebrow">Reviews</p>
+    <h2>What people say.</h2>
+    <div class="card-grid card-grid--3">
+      {
+        reviews.map((review) => (
+          <ReviewCard review={review} />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Review Proof -->
+  <section id="proof" class="section">
+    <p class="eyebrow">Review Proof</p>
+    <h2>Proof it's real.</h2>
+    <div class="card-grid card-grid--3">
+      {
+        proofs.map((proof) => (
+          <ProofCard proof={proof} />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Payments -->
+  <section id="payments" class="section">
+    <p class="eyebrow">Payment Methods</p>
+    <h2>How to pay.</h2>
+    <div class="price-box">
+      <span class="label">Starting from</span>
+      <h3>$45 USD / frame</h3>
+      <p>Fast delivery, included revisions, and a clean final result tailored to your style.</p>
+    </div>
+    <ul class="payment-list">
+      {
+        payments.map((payment) => (
+          <li class="payment-item">
+            <span class="payment-name">{payment.name}</span>
+            {
+              payment.link ? (
+                <a class="payment-detail" href={payment.link} target="_blank" rel="noopener">
+                  {payment.detail}
+                </a>
+              ) : (
+                <span class="payment-detail">{payment.detail}</span>
+              )
+            }
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <p class="eyebrow">About Me</p>
+    <h2>Designing with purpose, building with care.</h2>
+    <p class="about-text">
+      Hey! I'm Dingle, a designer and developer who enjoys crafting crisp,
+      modern visuals with a strong sense of personality. I work across UI
+      concepts, polished layouts, and simple but memorable experiences —
+      right now I'm focused on UI design.
+    </p>
+    <div class="about-links">
+      <a class="chip" href={socials.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="chip" href={socials.discord} target="_blank" rel="noopener">Discord</a>
+      <a class="chip" href={socials.twitter} target="_blank" rel="noopener">Twitter</a>
+    </div>
+  </section>
 </BaseLayout>
