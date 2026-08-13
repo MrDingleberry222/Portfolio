@@ -17,9 +17,9 @@ export interface Creation {
 
 export const creations: Creation[] = [
   {
-    title: 'Cartoony Concept',
+    title: 'Cartoony Shop UI',
     description: 'Bold, playful visuals with a strong silhouette.',
-    image: '',
+    image: 'https://i.imgur.com/6OC1bnh.png',
     tags: ['UI', 'Cartoon'],
   },
 ];
@@ -72,7 +72,6 @@ export interface Payment {
 }
 
 export const payments: Payment[] = [
-  { name: 'Robux', detail: 'Gamepass / Roblox username here' },
   { name: 'PayPal', detail: 'paypal.me/yourname', link: 'https://paypal.me/yourname' },
   { name: 'Wise', detail: 'your email here' },
   { name: 'Crypto (USDT)', detail: 'your wallet address here' },
